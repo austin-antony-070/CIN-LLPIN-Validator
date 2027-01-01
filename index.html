@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CIN &amp; LLPIN Validator</title><link rel="stylesheet" href="style.css"><script defer src="vendor/jspdf.min.js"></script><script defer src="vendor/autotable.min.js"></script><script defer src="app.js"></script></head>
+<body><main><section class="panel input"><header><h1>CIN &amp; LLPIN Validator</h1><p>Bulk verify Indian Corporate Identification Numbers and LLPINs against structural and business rules.</p></header>
+<div class="form"><label for="ids">Enter multiple IDs (one per line)</label><small>Auto-detects 21-character CINs and 8-character LLPINs</small><textarea id="ids" spellcheck="false" autocapitalize="off" placeholder="Paste one identifier per line">L17110MH1973PLC019786
+U72900KL2022PTC074512
+AAB-1234
+L72900KL2022PTC074512
+U72900KL2029PTC074512</textarea>
+<div class="actions"><button id="validate" class="primary"><span aria-hidden="true">ⓥ</span> Validate IDs</button><button id="clear">Clear</button></div></div>
+<aside>Quick summary of rules<ul><li>21-char CIN format</li><li>8-char LLPIN format</li></ul></aside></section>
+<section class="results" aria-label="Validation results"><div class="stats" aria-live="polite"><article><b>Total<span> checked</span></b><strong id="total">0</strong><small>All inputs parsed</small></article><article><b>Valid</b><strong id="valid">0</strong><small class="pill good">Rules passed</small></article><article><b>Invalid</b><strong id="invalid">0</strong><small class="pill bad">Rule failures</small></article></div><h2>Verification Results (<span id="count"></span>)</h2>
+<div class="panel report"><table><thead><tr><th>Identifiers</th><th>Type</th><th>Status</th><th>Ownership / company type</th><th>Industry code</th><th>Registration code</th></tr></thead><tbody id="rows"></tbody></table><p id="empty" hidden>Paste identifiers above and select Validate IDs.</p><footer><div><button id="csv">Download Report (CSV)</button><button id="pdf">Download Report (PDF)</button></div><small id="shown"></small></footer></div></section></main><p class="registry-note">For further details about an LLP, use its LLPIN to check the master data on the <a href="https://www.mca.gov.in/">Ministry of Corporate Affairs (MCA) website</a>.</p></body></html>
